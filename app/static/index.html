@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26313f">
+<title>Repo Insights</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#attention"><img src="/icon.svg" alt="" width="28" height="28">Repo Insights</a>
+  <nav aria-label="Sections">
+    <a href="#attention">Attention</a><a href="#activity">Activity</a><a href="#repos">Repos</a><a href="#code">Code</a><a href="#guests" id="guest-tab" hidden>Guests</a>
+  </nav>
+  <div class="account">
+    <span id="sync" role="status"></span>
+    <button id="refresh" hidden>Sync now</button>
+    <button id="logout" hidden>Sign out</button>
+  </div>
+</header>
+<form id="filters" aria-label="Filters">
+  <button type="button" id="toggle" aria-expanded="false" aria-controls="fields"><span id="summary"></span>
+    <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div id="fields">
+    <label>Range <select name="weeks">
+      <option value="4">Last 4 weeks</option><option value="12">Last 12 weeks</option>
+      <option value="26" selected>Last 26 weeks</option><option value="52">Last year</option>
+      <option value="104">Last 2 years</option><option value="0">All time</option></select></label>
+    <label>Owner <select name="owner"><option value="">All owners</option></select></label>
+    <div class="field"><label for="find">Repo</label>
+      <input id="find" value="All repos" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" aria-describedby="matches"
+        autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <ul id="found" role="listbox" aria-label="Repos" hidden></ul>
+      <span id="matches" class="unseen" role="status"></span>
+      <input type="hidden" name="repo"></div>
+    <label>Commits by <select name="who"><option value="me">Me</option><option value="all">Everyone</option></select></label>
+    <label>Branches <select name="branches"><option value="default">Default branch</option><option value="all">All branches</option></select></label>
+    <label>Lines <select name="scope"><option value="code">Code only</option><option value="all">Code, docs and config</option></select></label>
+  </div>
+</form>
+<main id="main" tabindex="-1"><p class="empty">Loading your repos…</p></main>
+<footer>Merge commits, lock files, vendored folders and generated files are never counted. Weeks start on Sunday. <span id="caveat"></span> <span id="access"></span></footer>
+<div id="tip" hidden></div>
+<script src="/recap.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

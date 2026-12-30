@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let others add their repos · Repo Insights</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="sign-in">
+<main>
+  <h1><img src="/icon.svg" alt="" width="36" height="36">Let others add their repos</h1>
+  <p>This creates a GitHub App on your account. People who sign in can then share repos with this panel, read-only. You won’t see their repos in your panel.</p>
+  <form method="post" action="{{where}}">
+    <input type="hidden" name="manifest" value="{{manifest}}">
+    <button class="primary">Create the GitHub App</button>
+  </form>
+  <p class="note">GitHub asks you to confirm the name, then sends you back here to sign in. The app’s keys are saved on this server.</p>
+</main>
+</body>
+</html>
